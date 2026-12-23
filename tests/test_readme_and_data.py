@@ -13,9 +13,10 @@ def test_readme_numbers_match_results():
     expected = readme_numbers.numbers(summary, readme_numbers.load_mutation())
     found = readme_numbers.extract((ROOT / "README.md").read_text(encoding="utf-8"))
     assert found, "README has no generated-number markers"
-    assert set(found) == set(expected), set(found) ^ set(expected)
-    for k, v in expected.items():
-        assert found[k] == v, f"README {k}: {found[k]!r} != results {v!r}"
+    keys = {k for k, _ in found}
+    assert keys == set(expected), keys ^ set(expected)
+    for k, v in found:                       # every occurrence, not only the last one of each key
+        assert v == expected[k], f"README {k}: {v!r} != results {expected[k]!r}"
 
 
 def test_readme_numbers_json_in_sync():

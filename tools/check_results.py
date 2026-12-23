@@ -4,7 +4,7 @@
     python tools/check_results.py            # compare results/ with the last commit (HEAD)
     python tools/check_results.py --ref main # ... or with another git revision
 
-Every git-tracked file under results/ is compared with its committed version: JSON and CSV
+Every git-tracked file under results/ except report.html is compared with its committed version: JSON and CSV
 numbers must agree within a relative tolerance (default 1e-6, absolute 1e-9; floating-point
 sums differ in the last digits between Windows and Linux), every other value and every other
 file must be identical. Files that run_all.py writes but git does not track (outside the

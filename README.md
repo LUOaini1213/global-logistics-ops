@@ -506,7 +506,8 @@ time, leakage between training and held-out orders, a floor bound that forgets w
 that the suite fails: **<!--n:mut_caught-->60/60<!--/n--> mutants caught** (details in `results/mutation_report.json`;
 how the mutant set grew, and a tool bug it exposed, in [docs/TESTING.md](docs/TESTING.md)).
 `tools/check_results.py` compares every regenerated file in `results/` with the committed one (numbers within a
-relative 1e-6, text exact; wall-clock runtimes go to the git-ignored `results/timings/`).
+relative 1e-6, text exact), except `results/report.html`, which is rendered from those files; wall-clock runtimes
+go to the git-ignored `results/timings/`.
 
 ## Limitations
 

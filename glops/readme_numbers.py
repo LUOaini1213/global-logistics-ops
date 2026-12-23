@@ -226,8 +226,10 @@ def real_numbers(R: dict) -> dict:
     return out
 
 
-def extract(text: str) -> dict:
-    return {k: v for k, v in MARK.findall(text)}
+def extract(text: str) -> list:
+    """Every (key, value) marker in order. A key may appear more than once (the at-a-glance block
+    repeats numbers from the sections), so this is a list: a dict would keep only the last one."""
+    return MARK.findall(text)
 
 
 def apply(text: str, nums: dict) -> str:
